@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayne Chacko - Reporter, NBC Connecticut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --cream:        #FAF7F0;
+      --cream-dark:   #F0EBE0;
+      --cream-border: #E2DAC8;
+      --emerald:      #1C3829;
+      --emerald-mid:  #2A5240;
+      --emerald-light:#3A7056;
+      --emerald-pale: #D0DBD5;
+      --ink:          #1A1A16;
+      --ink-mid:      #4A4A42;
+      --ink-muted:    #7A7A6E;
+      --ink-faint:    #B8B4A8;
+      --serif:        'Oswald', Arial Narrow, sans-serif;
+      --sans:         'Source Sans 3', system-ui, sans-serif;
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── TICKER ─────────────────────────────────────── */
+    .ticker-wrap {
+      background: var(--emerald);
+      overflow: hidden;
+      height: 34px;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-label {
+      background: var(--cream);
+      color: var(--emerald);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0 16px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .ticker-track {
+      display: flex;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track span {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(250,247,240,0.8);
+      padding: 0 36px;
+    }
+    .ticker-track span::before {
+      content: "◆";
+      color: rgba(250,247,240,0.4);
+      margin-right: 36px;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 34px;
+      left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 52px;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(250, 247, 240, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 var(--cream-border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--emerald); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+
+    /* ─── HERO / MAGAZINE COVER ─────────────────────── */
+    .hero {
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* outer double-rule frame */
+    .cover-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid var(--cream-border);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .cover-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(226, 218, 200, 0.5);
+    }
+
+    /* masthead bar */
+    .masthead {
+      background: var(--emerald);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 40px;
+      height: 72px;
+      position: relative;
+      z-index: 2;
+      margin: 52px 28px 0;
+      opacity: 0;
+      animation: fadeIn 0.6s 0.1s forwards;
+    }
+    .masthead-meta {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(250,247,240,0.5);
+    }
+    .masthead-meta:last-child { text-align: right; }
+    .masthead-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.5vw, 48px);
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* subtitle rule below masthead */
+    .cover-subtitle {
+      margin: 0 28px;
+      border-top: 1px solid var(--cream-border);
+      border-bottom: 1px solid var(--cream-border);
+      padding: 10px 40px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeIn 0.6s 0.3s forwards;
+    }
+    .cover-subtitle span {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .cover-subtitle span.dot { color: var(--emerald-light); }
+
+    /* 3-column cover body */
+    .cover-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 320px 1fr;
+      gap: 0;
+      padding: 32px 52px 24px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.4s forwards;
+    }
+
+    /* left/right cover lines */
+    .cover-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 0 32px;
+    }
+    .cover-lines-left { align-items: flex-end; border-right: 1px solid var(--cream-border); }
+    .cover-lines-right { align-items: flex-start; border-left: 1px solid var(--cream-border); }
+
+    .cline {
+      text-align: right;
+    }
+    .cover-lines-right .cline { text-align: left; }
+
+    .cline-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--emerald-light);
+      margin-bottom: 3px;
+    }
+    .cline-text {
+      font-family: var(--serif);
+      font-size: clamp(15px, 1.6vw, 20px);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .cline-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    /* portrait frame - center column */
+    .cover-portrait {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 0 20px;
+    }
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: var(--emerald);
+      border: 3px solid var(--emerald);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--cream-border);
+    }
+    /* dot-grid texture inside portrait */
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(250,247,240,0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    /* gradient sheen */
+    .portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(250,247,240,0.08) 0%, transparent 50%, rgba(0,0,0,0.15) 100%);
+    }
+    .portrait-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 1;
+    }
+    .portrait-initials {
+      font-family: var(--serif);
+      font-size: clamp(72px, 8vw, 100px);
+      font-weight: 700;
+      color: rgba(250,247,240,0.9);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .portrait-rule {
+      width: 40px;
+      height: 2px;
+      background: rgba(250,247,240,0.35);
+    }
+    .portrait-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(250,247,240,0.45);
+    }
+    .portrait-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* bottom cover strip */
+    .cover-footer {
+      margin: 0 28px 28px;
+      background: var(--emerald);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.6s forwards;
+    }
+    .cover-tagline {
+      font-family: var(--serif);
+      font-size: clamp(14px, 1.4vw, 18px);
+      font-weight: 400;
+      color: rgba(250,247,240,0.75);
+      letter-spacing: 0.03em;
+    }
+    .cover-cta { display: flex; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--cream);
+      color: var(--emerald);
+    }
+    .btn-primary:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      color: rgba(250,247,240,0.75);
+      border: 1px solid rgba(250,247,240,0.3);
+    }
+    .btn-outline:hover {
+      border-color: rgba(250,247,240,0.65);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* ─── SHARED SECTION ─────────────────────────────── */
+    section { padding: 100px 52px; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background: var(--emerald-pale);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 54px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 52px;
+    }
+    .section-title em {
+      font-style: normal;
+      font-weight: 400;
+      color: var(--emerald-mid);
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────── */
+    #about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-photo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 64px;
+    }
+    .about-photo-frame {
+      position: relative;
+      width: 680px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .about-photo {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .about-sidebar { position: sticky; top: 120px; }
+
+    .about-stat {
+      border-top: 1px solid var(--cream-border);
+      padding: 18px 0;
+    }
+    .about-stat:last-child { border-bottom: 1px solid var(--cream-border); }
+    .about-stat-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    .about-stat-value {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .about-body p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--ink-mid);
+      margin-bottom: 22px;
+    }
+    .about-body p:first-of-type {
+      font-family: var(--sans);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .about-quote {
+      margin: 40px 0;
+      padding: 32px 40px;
+      border-left: 3px solid var(--emerald);
+      background: var(--emerald-pale);
+      position: relative;
+    }
+    .about-quote::before {
+      content: "\201C";
+      font-family: var(--serif);
+      font-size: 90px;
+      color: var(--emerald);
+      opacity: 0.2;
+      position: absolute;
+      top: -12px;
+      left: 18px;
+      line-height: 1;
+    }
+    .about-quote p {
+      font-family: var(--sans) !important;
+      font-size: 18px !important;
+      font-style: normal;
+      font-weight: 400;
+      color: var(--emerald) !important;
+      margin: 0 !important;
+      padding-left: 16px;
+      line-height: 1.6 !important;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .tag {
+      padding: 7px 16px;
+      border: 1px solid var(--cream-border);
+      background: var(--cream-dark);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      transition: all 0.2s;
+    }
+    .tag:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-pale);
+    }
+
+    /* ─── CAREER ─────────────────────────────────────── */
+    #career { background: var(--cream-dark); }
+
+    .timeline {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--emerald), var(--cream-border) 85%, transparent);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 52px;
+      padding: 0 0 56px 0;
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 14px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      border: 2px solid var(--emerald);
+      z-index: 1;
+    }
+    .timeline-item:first-child::before {
+      background: var(--emerald);
+      box-shadow: 0 0 10px rgba(27,94,56,0.4);
+    }
+
+    .timeline-date {
+      padding-left: 24px;
+      text-align: right;
+    }
+    .timeline-year {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      display: block;
+      line-height: 1;
+    }
+    .timeline-period {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .timeline-role {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .timeline-org {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 14px;
+    }
+    .timeline-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+    .timeline-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 14px;
+      background: var(--emerald);
+      color: var(--cream);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────── */
+    #contact {
+      background: var(--emerald);
+      text-align: center;
+    }
+    #contact .section-label {
+      justify-content: center;
+      color: rgba(250,247,240,0.6);
+    }
+    #contact .section-label::after { background: rgba(250,247,240,0.2); }
+    #contact .section-title { color: var(--cream); }
+    #contact .section-title em { color: rgba(250,247,240,0.6); }
+
+    .contact-inner { max-width: 660px; margin: 0 auto; }
+    .contact-subtitle {
+      font-size: 17px;
+      line-height: 1.7;
+      color: rgba(250,247,240,0.65);
+      margin-bottom: 56px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 28px 36px;
+      border: 1px solid rgba(250,247,240,0.18);
+      background: rgba(250,247,240,0.06);
+      transition: all 0.3s;
+      min-width: 170px;
+    }
+    .contact-link:hover {
+      background: rgba(250,247,240,0.12);
+      border-color: rgba(250,247,240,0.4);
+      transform: translateY(-4px);
+    }
+    .contact-link svg {
+      width: 22px; height: 22px;
+      stroke: rgba(250,247,240,0.7);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contact-link-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250,247,240,0.45);
+    }
+    .contact-link-value {
+      font-size: 13px;
+      color: rgba(250,247,240,0.85);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--cream-border);
+      padding: 28px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream-dark);
+    }
+    footer p { font-size: 12px; color: var(--ink-muted); }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--emerald); }
+
+    /* ─── ANIMATIONS ─────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── TABLET ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 24px; }
+      section { padding: 64px 24px; }
+
+      .masthead { margin: 44px 12px 0; padding: 0 20px; height: 58px; }
+      .masthead-meta { display: none; }
+      .masthead-title { font-size: clamp(24px, 5vw, 40px); }
+      .cover-subtitle { margin: 0 12px; padding: 8px 16px; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .cover-body { grid-template-columns: 1fr 260px 1fr; padding: 20px 24px 16px; }
+      .cover-footer { margin: 0 12px 12px; padding: 16px 24px; }
+      .cover-frame { inset: 8px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-sidebar { position: static; }
+      .timeline::before { left: 16px; }
+      .timeline-item { grid-template-columns: 1fr; padding-left: 44px; gap: 6px; }
+      .timeline-item::before { left: 11px; }
+      .timeline-date { text-align: left; padding-left: 0; display: flex; align-items: baseline; gap: 10px; }
+      footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
+    }
+
+    /* ─── PHONE ───────────────────────────────────────── */
+    @media (max-width: 480px) {
+      /* nav */
+      nav { padding: 12px 20px; top: 30px; }
+      .nav-logo { font-size: 16px; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 10px; letter-spacing: 0.1em; }
+
+      /* ticker */
+      .ticker-wrap { height: 30px; }
+      .ticker-label { font-size: 9px; padding: 0 10px; }
+      .ticker-track span { font-size: 10px; padding: 0 24px; }
+
+      /* magazine cover hero */
+      section { padding: 56px 16px; }
+
+      .cover-frame { inset: 6px; }
+
+      .masthead {
+        margin: 36px 8px 0;
+        padding: 0 16px;
+        height: 52px;
+      }
+      .masthead-title { font-size: clamp(20px, 7vw, 32px); letter-spacing: 0.08em; }
+
+      .cover-subtitle {
+        margin: 0 8px;
+        padding: 7px 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .cover-subtitle span { font-size: 9px; letter-spacing: 0.14em; }
+
+      /* stack cover: portrait on top, lines below in 2-col grid */
+      .cover-body {
+        grid-template-columns: 1fr;
+        padding: 16px 16px 12px;
+        gap: 20px;
+      }
+      .cover-portrait { order: -1; }
+      .portrait-frame {
+        max-width: 240px;
+        margin: 0 auto;
+        box-shadow: 4px 4px 0 var(--cream-border);
+      }
+      .cover-lines {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 14px 20px;
+        border: none !important;
+        padding: 0 4px;
+        justify-content: center;
+      }
+      .cover-lines-left,
+      .cover-lines-right {
+        align-items: center;
+        border: none !important;
+      }
+      .cline { text-align: center !important; }
+      .cline-text { font-size: 14px; }
+      .cline-sub { font-size: 10px; }
+
+      .cover-footer {
+        margin: 0 8px 8px;
+        padding: 14px 16px;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+      .cover-tagline { font-size: 13px; }
+      .cover-cta { justify-content: center; }
+      .btn { padding: 11px 20px; font-size: 10px; }
+
+      /* about */
+      #about { padding: 56px 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-sidebar { position: static; }
+      .section-title { font-size: clamp(28px, 8vw, 40px); margin-bottom: 32px; }
+      .about-body p { font-size: 15px; }
+      .about-body p:first-of-type { font-size: 17px; }
+      .about-quote { padding: 24px 24px; }
+      .about-quote p { font-size: 16px !important; }
+      .about-photo-frame { width: 100%; }
+
+      /* career */
+      #career { padding: 56px 20px; }
+      .timeline::before { left: 12px; }
+      .timeline-item { padding-left: 36px; padding-bottom: 40px; }
+      .timeline-item::before { left: 7px; width: 9px; height: 9px; }
+      .timeline-year { font-size: 22px; }
+      .timeline-role { font-size: 20px; }
+      .timeline-desc { font-size: 14px; }
+
+      /* contact */
+      #contact { padding: 56px 20px; }
+      .contact-links { gap: 12px; }
+      .contact-link { min-width: 0; width: 100%; padding: 20px 24px; flex-direction: row; justify-content: flex-start; gap: 16px; }
+      .contact-link-label { display: none; }
+      .contact-link-value { font-size: 14px; }
+
+      /* footer */
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px; }
+      footer p { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-label">Now</div>
+    <div class="ticker-track">
+      <span>NBC Connecticut Reporter</span>
+      <span>Rutgers University Graduate</span>
+      <span>Reporting with Compassion and Respect</span>
+      <span>Connecticut · New Jersey</span>
+      <span>4+ Years in Broadcast News</span>
+      <span>NBC Connecticut Reporter</span>
+      <span>Rutgers University Graduate</span>
+      <span>Reporting with Compassion and Respect</span>
+      <span>Connecticut · New Jersey</span>
+      <span>4+ Years in Broadcast News</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a href="#home" class="nav-logo">Jayne <span>Chacko</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / MAGAZINE COVER -->
+  <section class="hero" id="home">
+    <div class="cover-frame" aria-hidden="true"></div>
+
+    <!-- Masthead -->
+    <div class="masthead">
+      <span class="masthead-meta">Vol. I &nbsp;·&nbsp; 2025</span>
+      <h1 class="masthead-title">Jayne Chacko</h1>
+      <span class="masthead-meta">NBC Connecticut</span>
+    </div>
+
+    <!-- Subtitle strip -->
+    <div class="cover-subtitle">
+      <span>Reporter</span>
+      <span class="dot">◆</span>
+      <span>Broadcast Journalist</span>
+      <span class="dot">◆</span>
+      <span>Connecticut</span>
+      <span class="dot">◆</span>
+      <span>Rutgers University</span>
+    </div>
+
+    <!-- 3-column cover body -->
+    <div class="cover-body">
+
+      <!-- Left cover lines -->
+      <div class="cover-lines cover-lines-left">
+        <div class="cline">
+          <div class="cline-label">Currently</div>
+          <div class="cline-text">NBC<br>Connecticut</div>
+        </div>
+        <div class="cline">
+          <div class="cline-label">Experience</div>
+          <div class="cline-text">4+ Years<br>On Air</div>
+          <div class="cline-sub">Broadcast News</div>
+        </div>
+        <div class="cline">
+          <div class="cline-label">Previous</div>
+          <div class="cline-text">WTNH<br>News 8</div>
+          <div class="cline-sub">Reporter & Weekend Anchor</div>
+        </div>
+      </div>
+
+      <!-- Center portrait -->
+      <div class="cover-portrait">
+        <div class="portrait-frame">
+          <img src="jayne1.png" alt="Jayne Chacko, Reporter at NBC Connecticut" class="portrait-photo" />
+        </div>
+      </div>
+
+      <!-- Right cover lines -->
+      <div class="cover-lines cover-lines-right">
+        <div class="cline">
+          <div class="cline-label">Education</div>
+          <div class="cline-text">Rutgers<br>University</div>
+        </div>
+        <div class="cline">
+          <div class="cline-label">Hometown</div>
+          <div class="cline-text">New<br>Jersey</div>
+          <div class="cline-sub">Born & Raised</div>
+        </div>
+        <div class="cline">
+          <div class="cline-label">Also at</div>
+          <div class="cline-text">13 WHAM<br>· WBOC</div>
+          <div class="cline-sub">Rochester · Salisbury</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="cover-footer">
+      <span class="cover-tagline">"Reporting with compassion and respect"</span>
+      <div class="cover-cta">
+        <a href="#about" class="btn btn-primary">About</a>
+        <a href="#contact" class="btn btn-outline">Contact</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+
+      <div class="about-sidebar">
+        <h2 class="section-title">The<br /><em>Reporter</em></h2>
+        <div class="about-stat">
+          <div class="about-stat-label">Current Station</div>
+          <div class="about-stat-value">NBC Connecticut</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-label">Education</div>
+          <div class="about-stat-value">Rutgers University</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-label">Hometown</div>
+          <div class="about-stat-value">New Jersey</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-label">Years in Broadcast</div>
+          <div class="about-stat-value">4+ Years</div>
+        </div>
+      </div>
+
+      <div class="about-body">
+        <p>
+          Jayne Chacko is a broadcast journalist and reporter currently based in Connecticut, covering stories for NBC Connecticut. She brings genuine curiosity and warmth to every assignment - learning something new with each story she tells.
+        </p>
+        <p>
+          A proud New Jersey native and Rutgers University graduate, Jayne has built her career across newsrooms up and down the East Coast - from Salisbury, Maryland to Rochester, New York - before returning to the Northeast. She spent three years as a reporter and weekend anchor at WTNH News 8 before joining NBC Connecticut in April 2025.
+        </p>
+
+        <div class="about-quote">
+          <p>I aim to report with compassion and respect - every story matters, and so does the person telling it.</p>
+        </div>
+
+        <p>
+          When she's not chasing stories, Jayne can be found deep in a book, watching the latest horror film, or spending time with the people she loves most - her family.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Broadcast Journalism</span>
+          <span class="tag">On-Camera Reporting</span>
+          <span class="tag">Weekend Anchoring</span>
+          <span class="tag">Feature Stories</span>
+          <span class="tag">Live Reporting</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="about-photo-wrap">
+      <div class="about-photo-frame">
+        <img src="jayne2.png" alt="Jayne Chacko at the NBC Connecticut anchor desk" class="about-photo" />
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CAREER -->
+  <section id="career">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title reveal">A Career<br /><em>Built on Story</em></h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="timeline-year">2025</span>
+          <span class="timeline-period">Apr 2025 – Present</span>
+        </div>
+        <div class="timeline-content">
+          <h3 class="timeline-role">Reporter</h3>
+          <p class="timeline-org">NBC Connecticut</p>
+          <p class="timeline-desc">
+            Covering breaking news, feature stories, and investigative pieces for one of Connecticut's leading broadcast stations. Reporting on the stories and people shaping life across the state.
+          </p>
+          <span class="timeline-badge">Current</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="timeline-year">2022</span>
+          <span class="timeline-period">3 Years · New Haven, CT</span>
+        </div>
+        <div class="timeline-content">
+          <h3 class="timeline-role">Reporter & Weekend Anchor</h3>
+          <p class="timeline-org">WTNH News 8</p>
+          <p class="timeline-desc">
+            Served as both a field reporter and weekend anchor, developing a versatile on-air presence across breaking news, long-form features, and live coverage throughout Connecticut.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="timeline-year">2021</span>
+          <span class="timeline-period">Rochester, NY</span>
+        </div>
+        <div class="timeline-content">
+          <h3 class="timeline-role">Reporter</h3>
+          <p class="timeline-org">13 WHAM</p>
+          <p class="timeline-desc">
+            Reported on local news, politics, and community affairs in the Rochester market, honing her craft in a competitive television news environment.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="timeline-year">2020</span>
+          <span class="timeline-period">Salisbury, MD</span>
+        </div>
+        <div class="timeline-content">
+          <h3 class="timeline-role">Reporter</h3>
+          <p class="timeline-org">WBOC</p>
+          <p class="timeline-desc">
+            Began her broadcast journalism career covering news across the Delmarva Peninsula, building the foundation of her on-air reporting skills.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="timeline-year">🎓</span>
+          <span class="timeline-period">New Brunswick, NJ</span>
+        </div>
+        <div class="timeline-content">
+          <h3 class="timeline-role">Bachelor's Degree</h3>
+          <p class="timeline-org">Rutgers University</p>
+          <p class="timeline-desc">
+            Graduated from Rutgers University, where she developed her passion for journalism and storytelling before launching her career in broadcast news.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="section-title reveal">Let's<br /><em>Connect</em></h2>
+      <p class="contact-subtitle reveal">
+        Have a story tip, press inquiry, or just want to say hello?<br />
+        Jayne would love to hear from you.
+      </p>
+      <div class="contact-links reveal">
+
+        <a href="mailto:jayne.chacko@nbcuni.com" class="contact-link">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polyline points="2,4 12,13 22,4"/>
+          </svg>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">jayne.chacko@nbcuni.com</span>
+        </a>
+
+        <a href="https://instagram.com/jaynechackotv" target="_blank" rel="noopener" class="contact-link">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="rgba(250,247,240,0.7)" stroke="none"/>
+          </svg>
+          <span class="contact-link-label">Instagram</span>
+          <span class="contact-link-value">@jaynechackotv</span>
+        </a>
+
+        <a href="https://www.nbcconnecticut.com/author/jayne-chacko/" target="_blank" rel="noopener" class="contact-link">
+          <svg viewBox="0 0 24 24">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14,2 14,8 20,8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="12" y2="17"/>
+          </svg>
+          <span class="contact-link-label">NBC Connecticut</span>
+          <span class="contact-link-value">View Profile</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#home" class="footer-logo">Jayne <span>Chacko</span></a>
+    <p>Reporter · NBC Connecticut · © 2025</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.timeline-item').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.1}s`;
+    });
+  </script>
+
+</body>
+</html>
